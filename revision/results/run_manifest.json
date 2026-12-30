@@ -1,0 +1,56 @@
+{
+  "run_id": "stage1_weak",
+  "config_variant": "default",
+  "split": "dev",
+  "n_docs": 500,
+  "weak_arm": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "strong_arm": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+  "tier1_arms": [
+    "weak_arm"
+  ],
+  "tier2_arms": [
+    "weak_arm"
+  ],
+  "primary_arm": "weak_arm",
+  "sampling": null,
+  "ontology_primary": "2025",
+  "ontology_prior": "2023",
+  "retrieval_params": {
+    "dense_top_k": 200,
+    "sparse_top_k": 200,
+    "rrf_k": 60,
+    "fused_top_k": 100,
+    "rerank_top_k": 5,
+    "score_floor": 0.15
+  },
+  "wall_clock_sec": 14069.7,
+  "cost_usd_notional": 3.4087,
+  "cost_usd_billed": 2.0844,
+  "cost_usd_census": 3.4087,
+  "cost_usd_sampled": 0,
+  "n_calls_live": 1694,
+  "n_calls_cached": 1963,
+  "n_escalations": 1130,
+  "n_escalations_from_cache": 620,
+  "cost_by_model": {
+    "us.anthropic.claude-haiku-4-5-20251001-v1:0": {
+      "input": 7620237,
+      "output": 1202892,
+      "billed_input": 4668358,
+      "billed_output": 733820,
+      "live": 1694,
+      "cached": 1963,
+      "notional_usd": 3.4087,
+      "billed_usd": 2.0844
+    }
+  },
+  "input_tokens": 7620237,
+  "output_tokens": 1202892,
+  "triples": 553465,
+  "mentions": 3504,
+  "duplicate_mentions_collapsed": 2621,
+  "relations": 1947,
+  "kg_edges": 1088,
+  "rejected_spans": 3,
+  "replay_mode": false
+}

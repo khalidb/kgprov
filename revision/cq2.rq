@@ -1,0 +1,10 @@
+
+PREFIX kgp: <https://w3id.org/kgprov#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT ?gold ?gv ?card ?inpool ?sel WHERE {
+  ?gold a kgp:GoldAnnotation ; kgp:goldValue ?gv ; kgp:assesses ?e .
+  ?a kgp:phase "phase2_tier1_weak_arm" ; prov:used ?e ; kgp:wasConstrainedBy ?s .
+  ?s kgp:cardinality ?card .
+  OPTIONAL { ?s kgp:qualifiedMembership ?m1 . ?m1 kgp:member ?x1 . ?x1 kgp:memberValue ?gv . BIND(true AS ?inpool) }
+  OPTIONAL { ?s kgp:qualifiedMembership ?m2 . ?m2 kgp:wasSelected true ; kgp:member ?x2 . ?x2 kgp:memberValue ?sel }
+}
